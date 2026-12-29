@@ -1,11 +1,7 @@
 from spade.agent import Agent
-from Behaviours.clientrequest import ClientRequest
-from Behaviours.clientescuta import ClientEscuta
+from Behaviours.triagem_escuta import TriagemEscuta
 
 class TriagemAgent(Agent):
     async def setup (self):
-            self.a = ClientRequest()
+            self.a = TriagemEscuta()
             self.add_behaviour(self.a)
-
-            self.b = ClientEscuta()
-            self.add_behaviour(self.b)
