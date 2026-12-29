@@ -31,6 +31,6 @@ class DoenteChega(OneShotBehaviour):
         if resposta:
             if resposta.get_metadata("performative") == "inform":
                 senha = jsonpickle.decode(resposta.body)
-                print(f"Recebi a senha: {senha.prioridade}, {senha.especialidade}")
+                print(f"{self.agent.jid} recebeu a senha: {senha.prioridade}, {senha.especialidade}")
         else:
             print("Não recebi resposta da triagem.")
