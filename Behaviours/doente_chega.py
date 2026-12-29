@@ -1,5 +1,6 @@
 from spade.behaviour import OneShotBehaviour
 from Classes.InfoDoente import InfoDoente
+from Classes.perfis import gerar_sinais
 from spade.message import Message
 import time
 import jsonpickle
@@ -12,16 +13,12 @@ class DoenteChega(OneShotBehaviour):
     async def run(self):
 
         idade = random.randint(1, 100)
-        dor = random.randint(1, 10)
         sintomas = random.choice(["febre", "tosse", "dor de cabeça", "náusea", "vômito", "diarreia"])
-        SPO2 = random.randint(80, 100)
-        FreqCardiaca = random.randint(60, 100)
-        FreqRespiratoria = random.randint(12, 20)
-        Temperatura = random.uniform(36.0, 40.0)
+        sinais = gerar_sinais(idade)
         jid = str(self.agent.jid)
         hora = time.strftime("%H:%M:%S", time.localtime())
 
-        doente_info = InfoDoente(jid, idade, dor, sintomas, SPO2, FreqCardiaca, FreqRespiratoria, Temperatura, hora_chegada=hora)
+        doente_info = InfoDoente(jid, idade, sintomas=sintomas, hora_chegada=hora, **sinais)
 
         msg = Message(to="triagem@KalikaPC")
         msg.set_metadata("performative", "request")
