@@ -16,5 +16,10 @@ def classificar(d):
     else:
         cor, tempo = "Azul", 240
 
-    especialidade = "Pediatria" if d.idade < 18 else "Medicina Interna"
+    if d.idade < 18:
+        especialidade = "Pediatria"
+    elif d.sintomas in ["queda", "dor no joelho", "entorse no tornozelo"]:
+        especialidade = "Ortopedia"
+    else:
+        especialidade = "Medicina Interna"
     return cor, tempo, especialidade

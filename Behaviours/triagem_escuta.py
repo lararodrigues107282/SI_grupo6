@@ -23,5 +23,12 @@ class TriagemEscuta(CyclicBehaviour):
                 doente_info.prioridade = cor
                 doente_info.especialidade = especialidade
                 print(f"Classificação: {cor} ({tempo} min), {especialidade}")
+
+                senha = Senha(doente_info.JID, especialidade, cor, tempo, time.strftime("%H:%M:%S"))
+
+                resposta = msg.make_reply()
+                resposta.set_metadata("performative", "inform")
+                resposta.body = jsonpickle.encode(senha)
+                await self.send(resposta)
         else:
             print("Triagem did not receive any message within the timeout period.")

@@ -13,7 +13,8 @@ class DoenteChega(OneShotBehaviour):
     async def run(self):
 
         idade = random.randint(1, 100)
-        sintomas = random.choice(["febre", "tosse", "dor de cabeça", "náusea", "vômito", "diarreia"])
+        sintomas = random.choice(["febre", "tosse", "dor de cabeça", "náusea", "vômito", "diarreia",
+                          "queda", "dor no joelho", "entorse no tornozelo"])
         sinais = gerar_sinais(idade)
         jid = str(self.agent.jid)
         hora = time.strftime("%H:%M:%S", time.localtime())
@@ -25,3 +26,11 @@ class DoenteChega(OneShotBehaviour):
         msg.body = jsonpickle.encode(doente_info)
 
         await self.send(msg)
+
+        resposta = await self.receive(timeout=10)
+        if resposta:
+            if resposta.get_metadata("performative") == "inform":
+                senha = jsonpickle.decode(resposta.body)
+                print(f"Recebi a senha: {senha.prioridade}, {senha.especialidade}")
+        else:
+            print("Não recebi resposta da triagem.")
