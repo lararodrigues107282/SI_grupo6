@@ -22,13 +22,13 @@ class Agravamento(PeriodicBehaviour):
         msg = Message(to="triagem@KalikaPC")
         msg.set_metadata("performative", "request")
         msg.body = jsonpickle.encode(d)
-        await self.send(msg)
         d.em_retriagem = True
+        await self.send(msg)
         print(f"{self.agent.jid} piorou e pediu retriagem")
 
         resposta = await self.receive(timeout=10)
         if resposta:
             senha = jsonpickle.decode(resposta.body)
-            d.em_retriagem = False
             d.prioridade = senha.prioridade
             print(f"{self.agent.jid}: nova prioridade {senha.prioridade}")
+        d.em_retriagem = False
