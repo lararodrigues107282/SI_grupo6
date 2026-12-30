@@ -7,12 +7,13 @@ from spade.message import Message
 class Desistencia(PeriodicBehaviour):
     async def on_start(self):
             print("Desistencia behaviour is running")
+            self.paciencia = random.randint(30, 90)
 
     async def run(self):
           agora = time.time()
           info = self.agent.info
 
-          if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>30:
+          if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>= self.paciencia:
                 info.estado = "Desistiu"
 
                 msg = Message(to="triagem@KalikaPC")
