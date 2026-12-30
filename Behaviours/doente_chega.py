@@ -1,6 +1,7 @@
 from spade.behaviour import OneShotBehaviour
 from Classes.InfoDoente import InfoDoente
 from Classes.perfis import gerar_sinais
+from Behaviours.agravamento import Agravamento
 from spade.message import Message
 import time
 import jsonpickle
@@ -32,5 +33,8 @@ class DoenteChega(OneShotBehaviour):
             if resposta.get_metadata("performative") == "inform":
                 senha = jsonpickle.decode(resposta.body)
                 print(f"{self.agent.jid} recebeu a senha: {senha.prioridade}, {senha.especialidade}")
+                doente_info.prioridade = senha.prioridade
+                self.agent.info = doente_info
+                self.agent.add_behaviour(Agravamento(period=5))
         else:
             print("Não recebi resposta da triagem.")

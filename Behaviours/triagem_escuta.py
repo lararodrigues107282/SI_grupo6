@@ -20,11 +20,14 @@ class TriagemEscuta(CyclicBehaviour):
                 print(f"Triagem received message from {doente_info.JID}:")
                 print(f"Idade: {doente_info.idade}, Dor: {doente_info.dor}, Sintomas: {doente_info.sintomas}, SPO2: {doente_info.SPO2}, FreqCardiaca: {doente_info.FreqCardiaca}, FreqRespiratoria: {doente_info.FreqRespiratoria}, Temperatura: {doente_info.Temperatura}, Hora Chegada: {doente_info.hora_chegada}")
                 cor, tempo, especialidade = classificar(doente_info)
+                anterior = doente_info.prioridade
                 doente_info.prioridade = cor
                 doente_info.especialidade = especialidade
                 print(f"Classificação: {cor} ({tempo} min), {especialidade}")
 
                 senha = Senha(doente_info.JID, especialidade, cor, tempo, time.strftime("%H:%M:%S"))
+                senha.retriagem = doente_info.retriagem
+                senha.prioridade_anterior = anterior
 
                 resposta = msg.make_reply()
                 resposta.set_metadata("performative", "inform")
