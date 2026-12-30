@@ -19,7 +19,7 @@ class DoenteChega(OneShotBehaviour):
                           "queda", "dor no joelho", "entorse no tornozelo"])
         sinais = gerar_sinais(idade)
         jid = str(self.agent.jid)
-        hora = time.strftime("%H:%M:%S", time.localtime())
+        hora = time.time()
 
         doente_info = InfoDoente(jid, idade, sintomas=sintomas, hora_chegada=hora, **sinais)
 

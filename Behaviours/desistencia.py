@@ -13,13 +13,13 @@ class Desistencia(PeriodicBehaviour):
           info = self.agent.info
 
           if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>30:
-                info.estado = None
+                info.estado = "Desistiu"
 
                 msg = Message(to="triagem@KalikaPC")
-                msg.set_metadata("perfomative", "inform")
+                msg.set_metadata("performative", "inform")
                 msg.body = jsonpickle.encode(info)
 
                 await self.send(msg)
                 print(f"{self.agent.jid} desistiu do atendimento")
 
-                self.agent.stop()
+                await self.agent.stop()

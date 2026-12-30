@@ -35,6 +35,7 @@ class TriagemEscuta(CyclicBehaviour):
                 resposta.body = jsonpickle.encode(senha)
                 await self.send(resposta)
             if p == "inform":
-                pass
+                doente_info = jsonpickle.decode(msg.body)
+                print(f"Triagem recebeu a desistencia de {doente_info.JID}")
         else:
             print("Triagem did not receive any message within the timeout period.")
