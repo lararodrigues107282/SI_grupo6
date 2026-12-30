@@ -36,6 +36,7 @@ class DoenteChega(OneShotBehaviour):
                 senha = jsonpickle.decode(resposta.body)
                 print(f"{self.agent.jid} recebeu a senha: {senha.prioridade}, {senha.especialidade}")
                 doente_info.prioridade = senha.prioridade
+                doente_info.especialidade = senha.especialidade
                 self.agent.info = doente_info
                 self.agent.add_behaviour(Agravamento(period=5))
                 self.agent.add_behaviour(Desistencia(period=5))
