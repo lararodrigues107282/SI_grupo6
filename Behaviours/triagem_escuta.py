@@ -34,5 +34,7 @@ class TriagemEscuta(CyclicBehaviour):
                 resposta.set_metadata("performative", "inform")
                 resposta.body = jsonpickle.encode(senha)
                 await self.send(resposta)
+            if p == "inform":
+                pass
         else:
             print("Triagem did not receive any message within the timeout period.")

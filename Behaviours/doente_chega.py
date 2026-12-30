@@ -1,4 +1,5 @@
 from spade.behaviour import OneShotBehaviour
+from Behaviours.desistencia import Desistencia
 from Classes.InfoDoente import InfoDoente
 from Classes.perfis import gerar_sinais
 from Behaviours.agravamento import Agravamento
@@ -36,5 +37,6 @@ class DoenteChega(OneShotBehaviour):
                 doente_info.prioridade = senha.prioridade
                 self.agent.info = doente_info
                 self.agent.add_behaviour(Agravamento(period=5))
+                self.agent.add_behaviour(Desistencia(period=5))
         else:
             print("Não recebi resposta da triagem.")
