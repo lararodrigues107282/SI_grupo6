@@ -2,6 +2,7 @@ from spade.behaviour import CyclicBehaviour
 from Classes.Senha import Senha
 from Classes.regras import classificar
 from spade.message import Message
+from config import CONSULTORIOS
 import time
 import jsonpickle
 import random
@@ -35,8 +36,14 @@ class TriagemEscuta(CyclicBehaviour):
                 resposta.set_metadata("performative", "inform")
                 resposta.body = jsonpickle.encode(senha)
                 await self.send(resposta)
-            if p == "inform":
+            if p == "cancel":
                 doente_info = jsonpickle.decode(msg.body)
                 print(f"Triagem recebeu a desistencia de {doente_info.JID}")
+
+                msg_consultorio = Message(to=CONSULTORIOS[doente_info.especialidade])
+                msg_consultorio.set_metadata("performative", "cancel")
+
+                msg_consultorio.body = jsonpickle.encode(doente_info)
+                await self.send(msg_consultorio)
         else:
             print("Triagem did not receive any message within the timeout period.")

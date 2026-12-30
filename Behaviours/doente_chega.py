@@ -3,6 +3,7 @@ from Behaviours.desistencia import Desistencia
 from Classes.InfoDoente import InfoDoente
 from Classes.perfis import gerar_sinais
 from Behaviours.agravamento import Agravamento
+from config import TRIAGEM_JID
 from spade.message import Message
 import time
 import jsonpickle
@@ -23,7 +24,7 @@ class DoenteChega(OneShotBehaviour):
 
         doente_info = InfoDoente(jid, idade, sintomas=sintomas, hora_chegada=hora, **sinais)
 
-        msg = Message(to="triagem@KalikaPC")
+        msg = Message(to=TRIAGEM_JID)
         msg.set_metadata("performative", "request")
         msg.body = jsonpickle.encode(doente_info)
 

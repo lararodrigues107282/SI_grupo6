@@ -4,6 +4,8 @@ import time
 from spade.behaviour import PeriodicBehaviour
 from spade.message import Message
 
+from config import TRIAGEM_JID
+
 class Desistencia(PeriodicBehaviour):
     async def on_start(self):
             print("Desistencia behaviour is running")
@@ -16,8 +18,8 @@ class Desistencia(PeriodicBehaviour):
           if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>= self.paciencia and info.em_retriagem == False:
                 info.estado = "Desistiu"
 
-                msg = Message(to="triagem@KalikaPC")
-                msg.set_metadata("performative", "inform")
+                msg = Message(to=TRIAGEM_JID)
+                msg.set_metadata("performative", "cancel")
                 msg.body = jsonpickle.encode(info)
 
                 await self.send(msg)

@@ -5,15 +5,19 @@ from Agents.Doente import DoenteAgent
 from Agents.Triagem import TriagemAgent
 import asyncio
 
+from config import TRIAGEM_JID
+from config import jid_doente
+from config import PASSWORD
+
 
 async def main():
     
-    t = TriagemAgent("triagem@KalikaPC", "NOPASSWORD")
+    t = TriagemAgent(TRIAGEM_JID, PASSWORD)
     await t.start()
 
     doentes = []
     for i in range(1, 11):
-        d = DoenteAgent(f"doente{i}@KalikaPC", "NOPASSWORD")
+        d = DoenteAgent(jid_doente(i), PASSWORD)
         await d.start()
         doentes.append(d)
         await asyncio.sleep(random.uniform(1, 3))

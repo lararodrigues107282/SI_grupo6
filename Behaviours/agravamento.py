@@ -3,6 +3,8 @@ import jsonpickle
 from spade.behaviour import PeriodicBehaviour
 from spade.message import Message
 
+from config import TRIAGEM_JID
+
 class Agravamento(PeriodicBehaviour):
     async def on_start(self):
         print("Agravamento behaviour is running")
@@ -19,7 +21,7 @@ class Agravamento(PeriodicBehaviour):
         d.dor = min(10, d.dor + 1)
         d.retriagem = True
 
-        msg = Message(to="triagem@KalikaPC")
+        msg = Message(to=TRIAGEM_JID)
         msg.set_metadata("performative", "request")
         msg.body = jsonpickle.encode(d)
         d.em_retriagem = True
