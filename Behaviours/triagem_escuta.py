@@ -18,7 +18,8 @@ class TriagemEscuta(CyclicBehaviour):
 
                 doente_info = jsonpickle.decode(msg.body)
                 print(f"Triagem received message from {doente_info.JID}:")
-                print(f"Idade: {doente_info.idade}, Dor: {doente_info.dor}, Sintomas: {doente_info.sintomas}, SPO2: {doente_info.SPO2}, FreqCardiaca: {doente_info.FreqCardiaca}, FreqRespiratoria: {doente_info.FreqRespiratoria}, Temperatura: {doente_info.Temperatura}, Hora Chegada: {doente_info.hora_chegada}")
+                chegada = time.strftime("%H:%M:%S", time.localtime(doente_info.hora_chegada))
+                print(f"Idade: {doente_info.idade}, Dor: {doente_info.dor}, Sintomas: {doente_info.sintomas}, SPO2: {doente_info.SPO2}, FreqCardiaca: {doente_info.FreqCardiaca}, FreqRespiratoria: {doente_info.FreqRespiratoria}, Temperatura: {doente_info.Temperatura}, Hora Chegada: {chegada}")
                 cor, tempo, especialidade = classificar(doente_info)
                 anterior = doente_info.prioridade
                 doente_info.prioridade = cor
