@@ -26,6 +26,7 @@ class TriagemEscuta(CyclicBehaviour):
                 print(f"Classificação: {cor} ({tempo} min), {especialidade}")
 
                 senha = Senha(doente_info.JID, especialidade, cor, tempo, time.strftime("%H:%M:%S"))
+
                 senha.retriagem = doente_info.retriagem
                 senha.prioridade_anterior = anterior
 

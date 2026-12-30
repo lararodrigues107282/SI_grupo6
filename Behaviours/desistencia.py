@@ -1,0 +1,25 @@
+import random
+import jsonpickle
+import time
+from spade.behaviour import PeriodicBehaviour
+from spade.message import Message
+
+class Desistencia(PeriodicBehaviour):
+    async def on_start(self):
+            print("Desistencia behaviour is running")
+
+    async def run(self):
+          agora = time.time()
+          info = self.agent.info
+
+          if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>30:
+                info.estado = None
+
+                msg = Message(to="triagem@KalikaPC")
+                msg.set_metadata("perfomative", "inform")
+                msg.body = jsonpickle.encode(info)
+
+                await self.send(msg)
+                print(f"{self.agent.jid} desistiu do atendimento")
+
+                self.agent.stop()
