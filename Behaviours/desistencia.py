@@ -13,7 +13,7 @@ class Desistencia(PeriodicBehaviour):
           agora = time.time()
           info = self.agent.info
 
-          if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>= self.paciencia:
+          if info.prioridade in ["Verde", "Azul"] and (agora - info.hora_chegada)>= self.paciencia and info.em_retriagem == False:
                 info.estado = "Desistiu"
 
                 msg = Message(to="triagem@KalikaPC")

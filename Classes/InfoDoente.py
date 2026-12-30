@@ -1,6 +1,6 @@
 
 class InfoDoente:
-    def __init__(self, JID, idade, dor, sintomas, SPO2, FreqCardiaca, FreqRespiratoria, Temperatura, hora_chegada, retriagem = False, especialidade = None, prioridade = None, senha = None, estado = "Chegada", hora_triagem = None):
+    def __init__(self, JID, idade, dor, sintomas, SPO2, FreqCardiaca, FreqRespiratoria, Temperatura, hora_chegada, retriagem = False, em_retriagem = False, especialidade = None, prioridade = None, senha = None, estado = "Chegada", hora_triagem = None):
         self.JID = JID
         self.estado = estado
         self.SPO2 = SPO2
@@ -13,9 +13,11 @@ class InfoDoente:
         self.senha = senha
         self.idade = idade
         self.retriagem = retriagem
+        self.em_retriagem = em_retriagem
         self.hora_chegada = hora_chegada
         self.especialidade = especialidade
         self.hora_triagem = hora_triagem
+
     def get_JID(self):
         return self.JID
 
@@ -105,3 +107,9 @@ class InfoDoente:
 
     def set_hora_triagem(self, hora_triagem):
         self.hora_triagem = hora_triagem
+
+    def get_em_retriagem(self):
+        return self.em_retriagem
+
+    def set_em_retriagem(self, em_retriagem):
+        self.em_retriagem = em_retriagem
