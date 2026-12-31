@@ -27,7 +27,7 @@ class TriagemEscuta(CyclicBehaviour):
                 doente_info.especialidade = especialidade
                 print(f"Classificação: {cor} ({tempo} min), {especialidade}")
 
-                senha = Senha(doente_info.JID, especialidade, cor, tempo, time.strftime("%H:%M:%S"))
+                senha = Senha(doente_info.JID, especialidade, cor, tempo, time.time())
 
                 senha.retriagem = doente_info.retriagem
                 senha.prioridade_anterior = anterior
@@ -37,6 +37,11 @@ class TriagemEscuta(CyclicBehaviour):
                 resposta.set_metadata("origem", "triagem")
                 resposta.body = jsonpickle.encode(senha)
                 await self.send(resposta)
+
+                copia = Message(to=CONSULTORIOS[especialidade])
+                copia.set_metadata("performative", "inform")
+                copia.body = resposta.body
+                await self.send(copia)
                 
             if p == "cancel":
                 doente_info = jsonpickle.decode(msg.body)

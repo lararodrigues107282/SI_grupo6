@@ -1,8 +1,9 @@
 """Configuração partilhada por todos os agentes."""
 
 
-DOMINIO = "KalikaPC"
+DOMINIO = "localhost"   # servidor do "spade run"
 PASSWORD = "NOPASSWORD"
+ESCALA = 1              # segundos reais por minuto simulado
 
 TRIAGEM_JID = f"triagem@{DOMINIO}"
 GESTOR_JID = f"gestor@{DOMINIO}"
