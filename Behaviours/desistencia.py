@@ -12,6 +12,9 @@ class Desistencia(PeriodicBehaviour):
             self.paciencia = random.randint(30, 90)
 
     async def run(self):
+          if self.agent.chamado:
+            self.kill()
+            return
           agora = time.time()
           info = self.agent.info
 

@@ -5,6 +5,7 @@ from Classes.perfis import gerar_sinais
 from Behaviours.agravamento import Agravamento
 from config import TRIAGEM_JID
 from spade.message import Message
+from spade.template import Template
 import time
 import jsonpickle
 import random
@@ -38,7 +39,7 @@ class DoenteChega(OneShotBehaviour):
                 doente_info.prioridade = senha.prioridade
                 doente_info.especialidade = senha.especialidade
                 self.agent.info = doente_info
-                self.agent.add_behaviour(Agravamento(period=5))
+                self.agent.add_behaviour(Agravamento(period=5), Template(metadata={"origem": "triagem"}))
                 self.agent.add_behaviour(Desistencia(period=5))
         else:
             print("Não recebi resposta da triagem.")

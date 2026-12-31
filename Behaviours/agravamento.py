@@ -10,6 +10,9 @@ class Agravamento(PeriodicBehaviour):
         print("Agravamento behaviour is running")
 
     async def run(self):
+        if self.agent.chamado:
+            self.kill()
+            return
         d = self.agent.info
         if d.prioridade == "Vermelho" or random.random() > 0.1:
             return  
